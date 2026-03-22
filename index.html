@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor</title>
+    <style>
+        body {
+            background-color: #df00ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden; /* Evita que las flores creen barras de scroll */
+            position: relative;
+        }
+
+        /* --- EFECTO DE FLORES CAYENDO --- */
+        .flower {
+            position: absolute;
+            top: -10%;
+            background-color: #ffeb3b; /* Amarillo brillante */
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .card {
+            background-color: #fff5e6;
+            padding: 30px;
+            border-radius: 40px;
+            width: 85%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            z-index: 10; /* Para que la tarjeta esté sobre las flores */
+        }
+
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid transparent;
+            margin: 5px auto;
+            width: 0;
+            color: #7a5c31;
+            animation: typing 3s steps(40, end) forwards;
+        }
+
+        /* Tiempos de aparición */
+        .l1 { animation-delay: 0s; }
+        .l2 { animation-delay: 3s; }
+        .l3 { animation-delay: 6s; }
+        .l4 { animation-delay: 9s; color: #d4af37; font-weight: bold; margin-top: 10px; }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        .imagen-arbol {
+            width: 75%;
+            max-width: 200px;
+            margin: 20px 0;
+            animation: fadeIn 2s ease-in forwards;
+            animation-delay: 11s;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .contenedor-inferior {
+            width: 100%;
+            text-align: left;
+            margin-top: 10px;
+            animation: fadeIn 1s forwards;
+            animation-delay: 12s;
+            opacity: 0;
+        }
+
+        hr { border: 0; border-top: 1px solid #7a5c31; margin-bottom: 10px; }
+        #contador { font-weight: bold; font-size: 1.3rem; color: #333; }
+    </style>
+</head>
+<body>
+
+    <script>
+        for (let i = 0; i < 30; i++) {
+            let flower = document.createElement('div');
+            flower.className = 'flower';
+            let size = Math.random() * 15 + 10 + 'px';
+            flower.style.width = size;
+            flower.style.height = size;
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 4 + 's';
+            flower.style.delay = Math.random() * 5 + 's';
+            document.body.appendChild(flower);
+        }
+    </script>
+
+    <div class="card">
+        <div class="typing l1">Flores Amarillas para el amor de mi vida:</div>
+        <div class="typing l2">Si pudiera elegir un lugar seguro,</div>
+        <div class="typing l3">sería a tu lado.</div>
+        <div class="typing l4">— I Love You! —</div>
+
+        <img src="arbol.png" alt="Árbol Corazón" class="imagen-arbol">
+
+        <div class="contenedor-inferior">
+            <hr>
+            <div style="color: #7a5c31; margin-bottom: 5px;">Mi amor por ti comenzó hace...</div>
+            <div id="contador">3652d 15h 47m 34s</div>
+        </div>
+    </div>
+
+</body>
+</html>
